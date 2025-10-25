@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRB Tool - Enhanced Receiving for Building Materials</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-tools"></i> DRB Receiving Tool</h1>
+            <p>Log and track received building materials with ease.</p>
+            <button id="themeToggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+        </header>
+        
+        <form id="receiveForm" class="form-card">
+            <div class="form-group">
+                <label for="material"><i class="fas fa-box"></i> Material Name:</label>
+                <input type="text" id="material" placeholder="e.g., Cement" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="quantity"><i class="fas fa-hashtag"></i> Quantity:</label>
+                <input type="number" id="quantity" min="1" placeholder="e.g., 50" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="unit"><i class="fas fa-ruler"></i> Unit:</label>
+                <input type="text" id="unit" placeholder="e.g., bags" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="date"><i class="fas fa-calendar"></i> Receive Date:</label>
+                <input type="date" id="date" required>
+            </div>
+            
+            <button type="submit"><i class="fas fa-plus"></i> Add Receipt</button>
+        </form>
+        
+        <div class="controls-card">
+            <input type="text" id="searchInput" placeholder="Search by material or date...">
+            <button id="exportBtn"><i class="fas fa-download"></i> Export to CSV</button>
+            <button id="clearAllBtn"><i class="fas fa-trash"></i> Clear All</button>
+        </div>
+        
+        <div id="summaryCard" class="summary-card">
+            <h3><i class="fas fa-chart-bar"></i> Totals by Material</h3>
+            <div id="totalsList"></div>
+        </div>
+        
+        <div id="receiptsList" class="list-card">
+            <h2><i class="fas fa-list"></i> Received Items (<span id="itemCount">0</span>)</h2>
+            <table id="receiptsTable">
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Quantity</th>
+                        <th>Unit</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Items added via JS -->
+                </tbody>
+            </table>
+            <p id="noItems" class="no-items">No receipts yet. Add one above!</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
